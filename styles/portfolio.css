@@ -9,17 +9,7 @@
     border-color: #CDB68D;
 }
 
-/* --- Hero --- */
-.portfolio-hero {
-    position: relative;
-    height: 85vh;
-    min-height: 650px;
-    display: flex;
-    align-items: center;
-    color: var(--pure-white);
-    overflow: hidden;
-}
-
+/* --- Hero (background & overlay; layout/type in global.css) --- */
 .hero-bg {
     position: absolute;
     inset: 0;
@@ -38,47 +28,6 @@
     inset: 0;
     background: linear-gradient(to right, rgba(0,0,0,0.72), rgba(0,0,0,0.42) 55%, rgba(0,0,0,0.18) 100%);
     z-index: 2;
-}
-
-.portfolio-hero .container {
-    position: relative;
-    z-index: 3;
-}
-
-.portfolio-content {
-    max-width: 800px;
-}
-
-.portfolio-content h1 {
-    font-family: var(--serif);
-    font-size: clamp(36px, 5.5vw, 72px);
-    font-weight: 400;
-    line-height: 1.1;
-    margin-bottom: 28px;
-    color: var(--pure-white);
-}
-
-.portfolio-content p {
-    font-family: var(--sans);
-    font-size: clamp(14px, 2.2vw, 22px);
-    font-weight: 300;
-    line-height: 1.7;
-    margin-bottom: 42px;
-    opacity: 0.9;
-}
-
-.btn-bronze {
-    background: #CDB68D;
-    color: var(--pure-white);
-    padding: 12px 28px;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    text-transform: uppercase;
-    width: fit-content;
 }
 
 /* --- Filter --- */
@@ -245,9 +194,6 @@
     .portfolio-item.large,
     .portfolio-item.medium {
         grid-column: span 1;
-    }
-    .hero-content h1 {
-        font-size: 36px;
     }
     .portfolio-quote {
         padding: 80px 24px;

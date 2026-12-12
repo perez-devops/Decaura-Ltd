@@ -2,16 +2,9 @@
    DECAURA – CONTACT PAGE STYLES
    ============================================================ */
 
-/* ── CONTACT HERO ───────────────────────────────────────────── */
+/* ── CONTACT HERO (background & overlay; layout/type in global.css) ── */
 .contact-hero {
-    position: relative;
-    height: 85vh;
-    min-height: 500px;
     background: url('../images/contact-hero-image.png') center/cover no-repeat;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    padding: 130px 0px 20px 0px;
 }
 
 .contact-hero .hero-overlay {
@@ -24,31 +17,6 @@
         rgba(8, 6, 3, 0.2) 100%
     );
     z-index: 1;
-}
-
-.contact-hero .container {
-    position: relative;
-    z-index: 2;
-}
-
-.contact-hero-content {
-    max-width: 750px;
-    padding-top: 50px;
-}
-
-.contact-hero-content h1 {
-    font-size: clamp(40px, 6vw, 72px);
-    color: var(--pure-white);
-    margin-bottom: 24px;
-    line-height: 1.1;
-}
-
-.contact-hero-content p {
-    font-size: clamp(14px, 2.2vw, 22px);
-    color: rgba(255, 255, 255, 0.85);
-    margin-bottom: 40px;
-    line-height: 1.7;
-    font-weight: 300;
 }
 
 /* ── CONTACT MAIN SECTION ───────────────────────────────────── */
@@ -545,10 +513,6 @@
 
     .radio-grid {
         grid-template-columns: 1fr 1fr;
-    }
-
-    .contact-hero {
-        height: 60vh;
     }
 
     .contact-main { padding: 72px 0; }

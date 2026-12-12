@@ -459,7 +459,7 @@ h1, h2, h3, h4 {
 .hero {
     position: relative;
     height: 100vh;
-    min-height: 680px;
+    min-height: 600px;
     overflow: hidden;
 }
 
@@ -514,9 +514,8 @@ h1, h2, h3, h4 {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 0 var(--gutter);
-    padding-top: 72px;
-    max-width: calc(var(--max-width) + 2 * var(--gutter));
+    padding: 72px var(--gutter) 40px;
+    max-width: var(--max-width);
     margin: 0 auto;
     left: 50%;
     transform: translateX(-50%);
@@ -531,25 +530,98 @@ h1, h2, h3, h4 {
     margin-bottom: 22px;
     max-width: 500px;
 }
-.hero-heading {
+
+/* Shared Hero Layout, Typography & CTA (all pages) */
+.about-hero,
+.approach-hero,
+.portfolio-hero,
+.contact-hero {
+    position: relative;
+    height: 85vh;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 72px 0 40px;
+    color: var(--pure-white);
+    overflow: hidden;
+}
+.about-hero .container,
+.approach-hero .container,
+.portfolio-hero .container,
+.contact-hero .container {
+    position: relative;
+    z-index: 3;
+}
+.about-hero-content,
+.approach-content,
+.portfolio-content,
+.contact-hero-content {
+    max-width: 760px;
+    padding-top: 0;
+}
+.hero-heading,
+.about-hero-heading,
+.about-hero-content h1,
+.approach-content h1,
+.portfolio-content h1,
+.contact-hero-content h1 {
     font-family: var(--serif);
-    font-size: clamp(44px, 7vw, 72px);
+    font-size: clamp(36px, 5.5vw, 72px);
     font-weight: 400;
     color: var(--pure-white);
-    line-height: 1.06;
-    margin-bottom: 20px;
+    line-height: 1.1;
+    margin-bottom: clamp(20px, 2.5vw, 28px);
+    max-width: 760px;
 }
 .hero-heading em {
     font-style: italic;
     font-weight: 400;
 }
-.hero-sub {
+.hero-sub,
+.about-hero-sub,
+.about-hero-content p,
+.approach-content p,
+.portfolio-content p,
+.contact-hero-content p {
     font-family: var(--sans);
     font-size: clamp(14px, 2.2vw, 22px);
-    font-weight: 200;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.7;
+    letter-spacing: 0;
+    margin-bottom: clamp(28px, 4vw, 42px);
+    max-width: 720px;
+    opacity: 1;
+}
+.hero .btn-bronze,
+.about-hero .btn-bronze,
+.approach-hero .btn-bronze,
+.portfolio-hero .btn-bronze,
+.contact-hero .btn-bronze {
+    background: #CDB68D;
     color: var(--pure-white);
-    letter-spacing: 0.03em;
-    margin-bottom: 44px;
+    border: 1px solid #CDB68D;
+    padding: clamp(12px, 1.6vw, 16px) clamp(24px, 3vw, 34px);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    align-self: flex-start;
+    transition: background 0.28s var(--ease), color 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+.hero .btn-bronze:hover,
+.about-hero .btn-bronze:hover,
+.approach-hero .btn-bronze:hover,
+.portfolio-hero .btn-bronze:hover,
+.contact-hero .btn-bronze:hover {
+    background: #ba9e6b;
+    border-color: #ba9e6b;
+    color: var(--pure-white);
 }
 
 /* ── Progress indicators (right side) ───────────────────────── */
@@ -903,51 +975,6 @@ h1, h2, h3, h4 {
     font-size: 8px;
     font-weight: 400;
     letter-spacing: 0.18em;
-}
-
-
-/* ════════════════════════════════════════════════════════════
-   APPROACH HERO (Banner before Services)
-   ════════════════════════════════════════════════════════════ */
-.approach-hero {
-    position: relative;
-    height: 80vh;
-    min-height: 600px;
-    background-image: url('../approach_hero_bg_1778448351513.png');
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    color: var(--pure-white);
-    overflow: hidden;
-}
-.approach-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.2));
-}
-.approach-hero .container {
-    position: relative;
-    z-index: 2;
-}
-.approach-content {
-    max-width: 750px;
-}
-.approach-content h1 {
-    font-family: var(--serif);
-    font-size: clamp(40px, 6vw, 84px);
-    font-weight: 400;
-    line-height: 1.05;
-    margin-bottom: 32px;
-}
-.approach-content p {
-    font-family: var(--sans);
-    font-size: clamp(16px, 1.2vw, 20px);
-    font-weight: 300;
-    line-height: 1.6;
-    margin-bottom: 48px;
-    opacity: 0.9;
 }
 
 
@@ -1417,6 +1444,15 @@ h1, h2, h3, h4 {
    RESPONSIVE
    ════════════════════════════════════════════════════════════ */
 @media (max-width: 1024px) {
+    .about-hero,
+    .approach-hero,
+    .portfolio-hero,
+    .contact-hero {
+        height: 75vh;
+        min-height: 540px;
+        padding: 88px 0 48px;
+    }
+
     .services-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .stats-grid--home { grid-template-columns: repeat(2, 1fr); }
     .stat-number { font-size: clamp(28px, 5.6vw, 44px); }
@@ -1503,10 +1539,17 @@ h1, h2, h3, h4 {
 
     .mobile-only { display: block; }
     
-    /* Common Hero Mobile Heights */
-    .about-hero, .approach-hero, .portfolio-hero, .contact-hero {
-        height: 60vh !important;
-        min-height: 400px !important;
+    /* Common Hero Mobile Layout */
+    .about-hero,
+    .approach-hero,
+    .portfolio-hero,
+    .contact-hero {
+        height: auto;
+        min-height: 520px;
+        padding: 120px 0 64px;
+    }
+    .hero-content {
+        padding: 72px 48px 40px var(--gutter);
     }
     
     .nav-overlay {
@@ -1601,7 +1644,6 @@ h1, h2, h3, h4 {
     .btn-cta { padding: 16px 28px; font-size: 12px; }
 
     /* Hero tweaks */
-    .hero-sub { margin-bottom: 32px; }
     .hero-eyebrow { font-size: 11px; }
 
     /* Why layout stacks */
@@ -1619,10 +1661,17 @@ h1, h2, h3, h4 {
 
 
 
-    .hero-heading { font-size: clamp(32px, 9vw, 44px); }
-
+    .about-hero,
+    .approach-hero,
+    .portfolio-hero,
+    .contact-hero {
+        min-height: 480px;
+        padding: 112px 0 56px;
+    }
+    .hero-content {
+        padding: 72px var(--gutter) 40px;
+    }
     .hero-indicators { display: none; }
-    .hero-sub { font-size: 13px; }
     .btn-cta { padding: 14px 32px; font-size: 11px; }
     .cta-section { padding: 64px 0; }
 }

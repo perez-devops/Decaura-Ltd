@@ -29,17 +29,8 @@
 
 
 /* ════════════════════════════════════════════════════════════
-   ABOUT HERO
+   ABOUT HERO (background & overlay; layout/type in global.css)
    ════════════════════════════════════════════════════════════ */
-.about-hero {
-    position: relative;
-    height: 85vh;
-    min-height: 650px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    color: var(--pure-white);
-}
 .about-hero-bg {
     position: absolute;
     inset: 0;
@@ -62,13 +53,6 @@
         rgba(0, 0, 0, 0.22) 100%
     );
 }
-.about-hero .container {
-    position: relative;
-    z-index: 2;
-}
-.about-hero-content {
-    max-width: 800px;
-}
 .about-hero-label {
     font-family: var(--sans);
     font-size: 11px;
@@ -77,46 +61,6 @@
     text-transform: uppercase;
     color: var(--brushed-bronze);
     margin-bottom: 16px;
-}
-.about-hero-heading,
-.about-hero-content h1 {
-    font-family: var(--serif);
-    font-size: clamp(36px, 5.5vw, 72px);
-    font-weight: 400;
-    color: var(--pure-white);
-    line-height: 1.1;
-    margin-bottom: 28px;
-    max-width: 680px;
-}
-.about-hero-sub,
-.about-hero-content p {
-    font-family: var(--sans);
-    font-size: clamp(14px, 2.2vw, 22px);
-    font-weight: 300;
-    color: rgba(255, 255, 255, 0.9);
-    line-height: 1.7;
-    margin-bottom: 42px;
-    max-width: 720px;
-}
-.about-hero .btn-bronze {
-    background: #CDB68D;
-    color: var(--pure-white);
-    padding: 12px 28px;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    text-transform: uppercase;
-    width: fit-content;
-    border: 1px solid #CDB68D;
-    transition: background 0.28s var(--ease), color 0.28s var(--ease), border-color 0.28s var(--ease);
-}
-.about-hero .btn-bronze:hover {
-    background: #ba9e6b;
-    border-color: #ba9e6b;
-    color: var(--pure-white);
 }
 
 
@@ -456,8 +400,6 @@
 
 @media (max-width: 768px) {
     .cta-buttons        { flex-direction: column; align-items: center; }
-    .about-hero         { height: auto !important; min-height: 520px !important; padding: 120px 0 60px 0; }
-    .about-hero-content { padding-top: 10px; }
     .foundation-pillars { grid-template-columns: 1fr; }
     .foundation-closing { grid-column: 1; }
     .who-image img      { height: 420px; }

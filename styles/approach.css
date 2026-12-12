@@ -4,17 +4,10 @@
 
 
 /* ════════════════════════════════════════════════════════════
-   APPROACH HERO
+   APPROACH HERO (background & overlay; layout/type in global.css)
    ════════════════════════════════════════════════════════════ */
 .approach-hero {
-    position: relative;
-    height: 85vh;
-    min-height: 650px;
     background: url('../images/Approach.jpg') center/cover no-repeat;
-    display: flex;
-    align-items: center;
-    color: var(--pure-white);
-    overflow: hidden;
 }
 .approach-hero::before {
     content: "";
@@ -22,29 +15,6 @@
     inset: 0;
     background: linear-gradient(to right, rgba(0,0,0,0.5), rgba(0,0,0,0.5) 100%, transparent);
     z-index: 1;
-}
-.approach-hero .container {
-    position: relative;
-    z-index: 2;
-}
-/* .approach-content {
-    max-width: 800px;
-} */
-.approach-content h1 {
-    font-family: var(--serif);
-    font-size: clamp(36px, 5.5vw, 72px);
-    font-weight: 400;
-    line-height: 1.1;
-    margin-bottom: 28px;
-    color: var(--pure-white);
-}
-.approach-content p {
-    font-family: var(--sans);
-    font-size: clamp(14px, 2.2vw, 22px);
-    font-weight: 300;
-    line-height: 1.7;
-    margin-bottom: 42px;
-    opacity: 0.9;
 }
 
 
@@ -542,7 +512,6 @@
 
 @media (max-width: 768px) {
     .service-block  { padding: 72px 0; }
-    .approach-hero  { height: 60vh; }
     .cta-buttons    { flex-direction: column; align-items: center; }
     .service-image img { height: 300px; }
     .process-step   { grid-template-columns: 52px 1fr; gap: 0 24px; padding: 28px 0; }
